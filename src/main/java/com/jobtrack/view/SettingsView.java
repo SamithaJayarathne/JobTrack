@@ -6,12 +6,9 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
-import javafx.scene.control.Separator;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
-import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
-import com.jobtrack.config.AppConfig;
 
 public class SettingsView extends VBox {
 
@@ -36,32 +33,15 @@ public class SettingsView extends VBox {
 
         setFillWidth(true);
 
-        // Page heading
-        Label heading = new Label("Settings");
-        heading.getStyleClass().add("section-title");
-        heading.setStyle(
-                "-fx-font-size: 26px; -fx-font-weight: bold;"
-        );
-
-        Label description = new Label(
-                "Manage your application preferences and data."
-        );
-        description.getStyleClass().add("body-text");
-
-        VBox header = new VBox(7, heading, description);
-
         // Sections
         VBox appearanceSection = createAppearanceSection();
         VBox dataSection = createDataSection();
-        VBox aboutSection = createAboutSection();
 
         // Main content
         VBox content = new VBox(
                 28,
-                header,
                 appearanceSection,
-                dataSection,
-                aboutSection
+                dataSection
         );
 
         content.setPadding(new Insets(30));
@@ -357,49 +337,6 @@ public class SettingsView extends VBox {
                 restoreCard,
                 exportCard,
                 updateCard
-        );
-    }
-
-    // -----------------------------------------
-    // ABOUT SECTION
-    // -----------------------------------------
-
-    private VBox createAboutSection() {
-
-        Label sectionTitle = createSectionTitle("About");
-
-        Label appName = createCardTitle("JobTrack");
-
-        Label appDescription = createDescription(
-                "Your personal offline job application tracker."
-        );
-
-        Label version = createBadge(
-                "Version " + AppConfig.APP_VERSION,
-                "#64748B"
-        );
-
-        VBox information = new VBox(
-                8,
-                appName,
-                appDescription
-        );
-
-        HBox content = new HBox(
-                information,
-                version
-        );
-
-        content.setAlignment(Pos.CENTER_LEFT);
-
-        HBox.setHgrow(information, Priority.ALWAYS);
-
-        VBox card = createCard(content);
-
-        return new VBox(
-                14,
-                sectionTitle,
-                card
         );
     }
 

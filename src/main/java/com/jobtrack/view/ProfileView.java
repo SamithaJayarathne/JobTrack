@@ -41,15 +41,6 @@ public class ProfileView extends VBox {
 
         setFillWidth(true);
 
-        // Header
-        Label heading = new Label("My Profile");
-        heading.getStyleClass().add("section-title");
-
-        Label description = new Label(
-                "Manage your personal information and professional identity."
-        );
-        description.getStyleClass().add("body-text");
-
         // Profile header card
         VBox profileHeader = createProfileHeader();
 
@@ -130,8 +121,6 @@ public class ProfileView extends VBox {
         // Main scrollable content
         VBox content = new VBox(
                 22,
-                heading,
-                description,
                 profileHeader,
                 personalCard,
                 bioCard,

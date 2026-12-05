@@ -37,6 +37,9 @@ public class MainView extends BorderPane {
     private final Button settingsButton =
             createNavButton("⚙   Settings");
 
+    private final Button aboutButton =
+            createNavButton("ⓘ   About");
+
     public MainView() {
 
         getStyleClass().add("app-root");
@@ -82,16 +85,17 @@ public class MainView extends BorderPane {
         VBox accountNavigation = new VBox(
                 6,
                 profileButton,
-                settingsButton
+                settingsButton,
+                aboutButton
         );
 
         VBox spacer = new VBox();
         VBox.setVgrow(spacer, Priority.ALWAYS);
 
-        Label footer = new Label(
-                AppConfig.APP_NAME + " v" + AppConfig.APP_VERSION
+        Label versionTag = new Label(
+                "VERSION " + AppConfig.APP_VERSION
         );
-        footer.getStyleClass().add("body-text");
+        versionTag.getStyleClass().add("sidebar-version-tag");
 
         sidebar.getChildren().addAll(
                 branding,
@@ -100,7 +104,7 @@ public class MainView extends BorderPane {
                 accountLabel,
                 accountNavigation,
                 spacer,
-                footer
+                versionTag
         );
 
         return sidebar;
@@ -188,7 +192,8 @@ public class MainView extends BorderPane {
                 dashboardButton,
                 applicationsButton,
                 profileButton,
-                settingsButton
+                settingsButton,
+                aboutButton
         };
 
         for (Button button : buttons) {
@@ -226,6 +231,10 @@ public class MainView extends BorderPane {
 
     public Button getSettingsButton() {
         return settingsButton;
+    }
+
+    public Button getAboutButton() {
+        return aboutButton;
     }
 
     public Button getThemeButton() {

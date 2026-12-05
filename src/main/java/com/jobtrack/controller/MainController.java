@@ -68,6 +68,9 @@ public class MainController {
 
         mainView.getSettingsButton()
                 .setOnAction(event -> showSettings());
+
+        mainView.getAboutButton()
+                .setOnAction(event -> showAbout());
     }
 
     private void configureThemeSwitch() {
@@ -178,6 +181,22 @@ public class MainController {
 
         mainView.setContent(
                 new SettingsController().getView()
+        );
+    }
+
+    private void showAbout() {
+
+        mainView.setPageTitle(
+                "About",
+                "Learn about JobTrack and its features"
+        );
+
+        mainView.setActiveButton(
+                mainView.getAboutButton()
+        );
+
+        mainView.setContent(
+                new AboutView()
         );
     }
 }

@@ -59,24 +59,10 @@ public class ApplicationsView extends BorderPane {
 
     private void createHeader() {
 
-        Label heading = new Label("Job Applications");
-        heading.getStyleClass().add("section-title");
-
-        Label subtitle = new Label(
-                "Track and manage all your job applications in one place."
-        );
-        subtitle.getStyleClass().add("body-text");
-
-        VBox headingBox = new VBox(6, heading, subtitle);
-
         addButton.getStyleClass().add("primary-button");
 
-        HBox header = new HBox(headingBox, addButton);
-
-        header.setAlignment(Pos.CENTER_LEFT);
-        header.setSpacing(20);
-
-        HBox.setHgrow(headingBox, Priority.ALWAYS);
+        HBox header = new HBox(addButton);
+        header.setAlignment(Pos.CENTER_RIGHT);
 
         setTop(header);
     }
@@ -246,7 +232,7 @@ public class ApplicationsView extends BorderPane {
         );
 
         content.setPadding(
-                new Insets(25, 0, 0, 0)
+                new Insets(18, 0, 0, 0)
         );
 
         content.setFillWidth(true);

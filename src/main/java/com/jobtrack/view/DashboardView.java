@@ -45,7 +45,6 @@ public class DashboardView extends VBox {
         content.setPadding(new Insets(30));
         content.setFillWidth(true);
 
-        createHeader(content);
         createStatistics(content);
         createCharts(content);
         createOverview(content);
@@ -60,21 +59,6 @@ public class DashboardView extends VBox {
 
         VBox.setVgrow(scrollPane, Priority.ALWAYS);
         getChildren().add(scrollPane);
-    }
-
-    private void createHeader(VBox content) {
-
-        Label heading = new Label("Dashboard");
-        heading.getStyleClass().add("section-title");
-
-        Label description = new Label(
-                "Monitor your job search progress and application activity."
-        );
-        description.getStyleClass().add("body-text");
-
-        VBox header = new VBox(7, heading, description);
-
-        content.getChildren().add(header);
     }
 
     private void createStatistics(VBox content) {

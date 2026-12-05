@@ -30,10 +30,22 @@
     -fx-text-fill: #5F6E7D;
 }
 
+.sidebar-version-tag {
+    -fx-background-color: #EDF3F7;
+    -fx-background-radius: 12px;
+    -fx-border-color: #DCE6ED;
+    -fx-border-radius: 12px;
+    -fx-text-fill: #315C7D;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 7px 10px;
+}
+
 .nav-button {
     -fx-background-color: transparent;
     -fx-text-fill: #536273;
-    -fx-font-size: 14px;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
     -fx-alignment: CENTER_LEFT;
     -fx-padding: 12px 15px;
     -fx-background-radius: 9px;
@@ -75,6 +87,7 @@
     -fx-border-color: #DEE4EA;
     -fx-border-radius: 13px;
     -fx-padding: 20px;
+    -fx-effect: dropshadow(three-pass-box, rgba(38,52,66,0.06), 10, 0, 0, 2);
 }
 
 .stat-title {
@@ -100,6 +113,100 @@
     -fx-text-fill: #263442;
 }
 
+.about-hero {
+    -fx-background-color: linear-gradient(to bottom right, #FFFFFF, #EAF3FA);
+    -fx-border-color: #D7E5F0;
+    -fx-border-radius: 16px;
+    -fx-background-radius: 16px;
+}
+
+.about-brand-mark {
+    -fx-background-color: #3E7299;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+    -fx-min-width: 58px;
+    -fx-min-height: 58px;
+    -fx-pref-width: 58px;
+    -fx-pref-height: 58px;
+    -fx-background-radius: 16px;
+}
+
+.about-eyebrow {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #52718A;
+}
+
+.about-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #263442;
+}
+
+.about-version {
+    -fx-background-color: #DCEAF4;
+    -fx-background-radius: 16px;
+    -fx-text-fill: #315C7D;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 7px 10px;
+}
+
+.about-intro {
+    -fx-font-size: 15px;
+}
+
+.about-developer {
+    -fx-border-color: #D7E5F0 transparent transparent transparent;
+    -fx-border-width: 1px 0 0 0;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 14px 0 0 0;
+    -fx-text-fill: #315C7D;
+}
+
+.about-feature-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 13px;
+    -fx-border-color: #DEE4EA;
+    -fx-border-radius: 13px;
+}
+
+.about-feature-marker {
+    -fx-background-color: #E3EDF5;
+    -fx-background-radius: 10px;
+    -fx-text-fill: #315C7D;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+    -fx-min-width: 34px;
+    -fx-min-height: 34px;
+    -fx-pref-width: 34px;
+    -fx-pref-height: 34px;
+}
+
+.about-feature-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #263442;
+}
+
+.about-feature-description {
+    -fx-font-size: 13px;
+}
+
+.about-footer {
+    -fx-border-color: #DEE4EA transparent transparent transparent;
+    -fx-border-width: 1px 0 0 0;
+}
+
+.about-copyright {
+    -fx-font-size: 12px;
+    -fx-text-fill: #5F6E7D;
+}
+
 .body-text {
     -fx-font-size: 14px;
     -fx-text-fill: #536273;
@@ -115,6 +222,7 @@
     -fx-font-family: "Segoe UI";
     -fx-font-size: 14px;
     -fx-background-radius: 9px;
+    -fx-min-height: 38px;
     -fx-cursor: hand;
 }
 
@@ -158,6 +266,12 @@
     -fx-cursor: default;
 }
 
+.button:focused {
+    -fx-border-color: #5686A8;
+    -fx-border-radius: 9px;
+    -fx-border-width: 2px;
+}
+
 .text-field,
 .text-area,
 .combo-box,
@@ -170,6 +284,13 @@
     -fx-background-radius: 8px;
     -fx-padding: 10px 12px;
     -fx-font-size: 14px;
+}
+
+.text-field:hover,
+.text-area:hover,
+.combo-box:hover,
+.date-picker:hover {
+    -fx-border-color: #AEBCC8;
 }
 
 .text-field:focused,
@@ -228,6 +349,12 @@
     -fx-border-color: #DEE4EA;
     -fx-background-radius: 10px;
     -fx-border-radius: 10px;
+    -fx-effect: dropshadow(three-pass-box, rgba(38,52,66,0.05), 8, 0, 0, 2);
+}
+
+.table-view .placeholder .label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #697887;
 }
 
 .table-view .column-header-background {
@@ -255,6 +382,7 @@
     -fx-background-color: #FFFFFF;
     -fx-text-background-color: #263442;
     -fx-border-color: transparent transparent #E7EBEF transparent;
+    -fx-cell-size: 44px;
 }
 
 .table-row-cell:hover {
