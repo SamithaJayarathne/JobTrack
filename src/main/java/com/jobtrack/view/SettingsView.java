@@ -11,6 +11,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import com.jobtrack.config.AppConfig;
 
 public class SettingsView extends VBox {
 
@@ -25,6 +26,11 @@ public class SettingsView extends VBox {
 
     private final Label backupMessage = new Label();
     private final Label restoreMessage = new Label();
+
+    private final Button importUpdateButton =
+            new Button("Import Update");
+
+    private final Label updateMessage = new Label();
 
     public SettingsView() {
 
@@ -290,13 +296,67 @@ public class SettingsView extends VBox {
 
         VBox exportCard = createCard(exportContent);
 
+
+        // Software Update card
+        Label updateTitle = createCardTitle(
+                "Software Update"
+        );
+
+        Label updateDescription = createDescription(
+                "Install a new JobTrack version using an update ZIP package. " +
+                        "Your existing job application data will be preserved."
+        );
+
+        Label updateIcon = createIconLabel("UPD");
+
+        updateIcon.setStyle(
+                "-fx-background-color: rgba(152,97,255,0.14);" +
+                        "-fx-text-fill: #9861FF;" +
+                        "-fx-font-weight: bold;" +
+                        "-fx-font-size: 13px;" +
+                        "-fx-alignment: center;" +
+                        "-fx-min-width: 44px;" +
+                        "-fx-min-height: 44px;" +
+                        "-fx-background-radius: 10;"
+        );
+
+        importUpdateButton.getStyleClass().add("primary-button");
+        importUpdateButton.setPrefWidth(155);
+
+        updateMessage.getStyleClass().add("body-text");
+        updateMessage.setWrapText(true);
+
+        VBox updateInformation = new VBox(
+                7,
+                updateTitle,
+                updateDescription,
+                updateMessage
+        );
+
+        HBox updateContent = new HBox(
+                16,
+                updateIcon,
+                updateInformation,
+                importUpdateButton
+        );
+
+        updateContent.setAlignment(Pos.CENTER_LEFT);
+
+        HBox.setHgrow(
+                updateInformation,
+                Priority.ALWAYS
+        );
+
+        VBox updateCard = createCard(updateContent);
+
         return new VBox(
                 14,
                 sectionTitle,
                 sectionDescription,
                 backupCard,
                 restoreCard,
-                exportCard
+                exportCard,
+                updateCard
         );
     }
 
@@ -315,7 +375,7 @@ public class SettingsView extends VBox {
         );
 
         Label version = createBadge(
-                "Version 1.0.0",
+                "Version " + AppConfig.APP_VERSION,
                 "#64748B"
         );
 
@@ -461,5 +521,13 @@ public class SettingsView extends VBox {
                         ? "Restoring..."
                         : "Restore Backup"
         );
+    }
+
+    public Button getImportUpdateButton() {
+        return importUpdateButton;
+    }
+
+    public void showUpdateMessage(String message) {
+        updateMessage.setText(message);
     }
 }

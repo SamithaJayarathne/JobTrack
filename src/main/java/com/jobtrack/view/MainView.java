@@ -1,6 +1,8 @@
 
 package com.jobtrack.view;
 
+import com.jobtrack.config.AppConfig;
+
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -86,7 +88,9 @@ public class MainView extends BorderPane {
         VBox spacer = new VBox();
         VBox.setVgrow(spacer, Priority.ALWAYS);
 
-        Label footer = new Label("JobTrack v1.0.0");
+        Label footer = new Label(
+                AppConfig.APP_NAME + " v" + AppConfig.APP_VERSION
+        );
         footer.getStyleClass().add("body-text");
 
         sidebar.getChildren().addAll(
