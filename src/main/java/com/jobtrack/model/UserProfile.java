@@ -45,6 +45,16 @@ public class UserProfile {
         return fullName;
     }
 
+    public String getDisplayName() {
+        if (fullName != null && !fullName.isBlank()) {
+            return fullName.trim();
+        }
+        if (username != null && !username.isBlank()) {
+            return username.trim();
+        }
+        return "User";
+    }
+
     public void setFullName(String fullName) {
         this.fullName = fullName;
     }

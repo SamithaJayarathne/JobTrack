@@ -3,6 +3,7 @@ package com.jobtrack.controller;
 
 import com.jobtrack.config.AppConfig;
 import com.jobtrack.service.JobApplicationService;
+import com.jobtrack.service.ProfileService;
 import com.jobtrack.util.ThemeManager;
 import com.jobtrack.view.*;
 
@@ -44,6 +45,11 @@ public class MainController {
 
         stage.setScene(scene);
 
+        new ProfileService().getProfile()
+                .ifPresent(profile ->
+                        mainView.setUserName(profile.getDisplayName())
+                );
+
         configureNavigation();
 
         configureThemeSwitch();
@@ -62,6 +68,9 @@ public class MainController {
 
         mainView.getApplicationsButton()
                 .setOnAction(event -> showApplications());
+
+        mainView.getCvBuilderButton()
+                .setOnAction(event -> showCvBuilder());
 
         mainView.getProfileButton()
                 .setOnAction(event -> showProfile());
@@ -152,6 +161,22 @@ public class MainController {
         );
     }
 
+    private void showCvBuilder() {
+
+        mainView.setPageTitle(
+                "CV Builder",
+                "Build and export your professional CV"
+        );
+
+        mainView.setActiveButton(
+                mainView.getCvBuilderButton()
+        );
+
+        mainView.setContent(
+                new CVBuilderController().getView()
+        );
+    }
+
     private void showProfile() {
 
         mainView.setPageTitle(
@@ -164,7 +189,7 @@ public class MainController {
         );
 
         mainView.setContent(
-                new ProfileController().getView()
+                new ProfileController(mainView::setUserName).getView()
         );
     }
 

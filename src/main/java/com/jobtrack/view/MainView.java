@@ -3,17 +3,31 @@ package com.jobtrack.view;
 
 import com.jobtrack.config.AppConfig;
 
+import javafx.animation.Animation;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.OverrunStyle;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
+import javafx.util.Duration;
+
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.FormatStyle;
+import java.util.Locale;
 
 public class MainView extends BorderPane {
+
+    private static final DateTimeFormatter DATE_TIME_FORMAT =
+            DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM)
+                    .withLocale(Locale.getDefault());
 
     private final VBox sidebar = new VBox(8);
 
@@ -23,13 +37,27 @@ public class MainView extends BorderPane {
 
     private final Label pageSubtitle = new Label();
 
+    private final Label userNameLabel = new Label("User");
+
+    private final Label dateTimeLabel = new Label();
+
     private final Button themeButton = new Button();
+
+    private final Timeline clock = new Timeline(
+            new KeyFrame(
+                    Duration.seconds(1),
+                    event -> updateSystemDateTime()
+            )
+    );
 
     private final Button dashboardButton =
             createNavButton("⌂   Dashboard");
 
     private final Button applicationsButton =
             createNavButton("▤   All Applications");
+
+    private final Button cvBuilderButton =
+            createNavButton("▣   CV Builder");
 
     private final Button profileButton =
             createNavButton("♙   Profile");
@@ -76,7 +104,8 @@ public class MainView extends BorderPane {
         VBox navigation = new VBox(
                 6,
                 dashboardButton,
-                applicationsButton
+                applicationsButton,
+                cvBuilderButton
         );
 
         Label accountLabel = new Label("ACCOUNT");
@@ -140,16 +169,42 @@ public class MainView extends BorderPane {
         HBox topBar = new HBox(
                 titleContainer,
                 createSpacer(),
+                createUserInformation(),
                 themeButton
         );
 
+        topBar.setSpacing(18);
         topBar.setAlignment(Pos.CENTER_LEFT);
 
         topBar.setPadding(new Insets(20, 30, 20, 30));
 
         topBar.getStyleClass().add("topbar");
 
+        updateSystemDateTime();
+        clock.setCycleCount(Animation.INDEFINITE);
+        clock.play();
+
         return topBar;
+    }
+
+    private VBox createUserInformation() {
+        userNameLabel.getStyleClass().add("topbar-user-name");
+        userNameLabel.setMaxWidth(220);
+        userNameLabel.setTextOverrun(OverrunStyle.ELLIPSIS);
+
+        dateTimeLabel.getStyleClass().add("topbar-date-time");
+        dateTimeLabel.setMaxWidth(260);
+        dateTimeLabel.setTextOverrun(OverrunStyle.ELLIPSIS);
+
+        VBox userInformation = new VBox(3, userNameLabel, dateTimeLabel);
+        userInformation.setAlignment(Pos.CENTER_RIGHT);
+        return userInformation;
+    }
+
+    private void updateSystemDateTime() {
+        dateTimeLabel.setText(
+                DATE_TIME_FORMAT.format(LocalDateTime.now())
+        );
     }
 
     private Button createNavButton(String text) {
@@ -186,11 +241,20 @@ public class MainView extends BorderPane {
         pageSubtitle.setText(subtitle);
     }
 
+    public void setUserName(String userName) {
+        userNameLabel.setText(
+                userName == null || userName.isBlank()
+                        ? "User"
+                        : userName.trim()
+        );
+    }
+
     public void setActiveButton(Button selected) {
 
         Button[] buttons = {
                 dashboardButton,
                 applicationsButton,
+                cvBuilderButton,
                 profileButton,
                 settingsButton,
                 aboutButton
@@ -223,6 +287,10 @@ public class MainView extends BorderPane {
 
     public Button getApplicationsButton() {
         return applicationsButton;
+    }
+
+    public Button getCvBuilderButton() {
+        return cvBuilderButton;
     }
 
     public Button getProfileButton() {

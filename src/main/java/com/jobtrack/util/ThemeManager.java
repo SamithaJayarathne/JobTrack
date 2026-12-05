@@ -3,6 +3,7 @@ package com.jobtrack.util;
 
 import com.jobtrack.config.AppConfig;
 import javafx.scene.Scene;
+import javafx.scene.control.DialogPane;
 
 import java.net.URL;
 import java.util.prefs.Preferences;
@@ -40,8 +41,14 @@ public final class ThemeManager {
 
     public static void applyTheme(Scene scene) {
 
-        scene.getStylesheets().clear();
+        scene.getStylesheets().setAll(stylesheetUrl());
+    }
 
+    public static void applyTheme(DialogPane dialogPane) {
+        dialogPane.getStylesheets().setAll(stylesheetUrl());
+    }
+
+    private static String stylesheetUrl() {
         String theme = getCurrentTheme();
 
         String stylesheet = theme.equals(AppConfig.LIGHT_THEME)
@@ -56,7 +63,7 @@ public final class ThemeManager {
             );
         }
 
-        scene.getStylesheets().add(resource.toExternalForm());
+        return resource.toExternalForm();
     }
 
     public static void toggleTheme(Scene scene) {

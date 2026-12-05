@@ -10,18 +10,27 @@ import javafx.scene.control.Alert;
 import javafx.stage.Window;
 
 import java.util.Optional;
+import java.util.Objects;
+import java.util.function.Consumer;
 
 public class ProfileController {
 
     private final ProfileView view;
     private final ProfileService profileService;
     private final ProfileImageService profileImageService;
+    private final Consumer<String> onUserNameChanged;
 
     public ProfileController() {
+        this(userName -> {
+        });
+    }
+
+    public ProfileController(Consumer<String> onUserNameChanged) {
 
         this.view = new ProfileView();
         this.profileService = new ProfileService();
         this.profileImageService = new ProfileImageService();
+        this.onUserNameChanged = Objects.requireNonNull(onUserNameChanged);
 
         loadProfile();
 
@@ -42,6 +51,7 @@ public class ProfileController {
                 UserProfile userProfile = profile.get();
 
                 view.setProfile(userProfile);
+                onUserNameChanged.accept(userProfile.getDisplayName());
 
             }
 
@@ -79,6 +89,7 @@ public class ProfileController {
             }
 
             profileService.saveProfile(profile);
+            onUserNameChanged.accept(profile.getDisplayName());
 
             view.setCurrentImagePath(
                     profile.getProfilePicturePath()
