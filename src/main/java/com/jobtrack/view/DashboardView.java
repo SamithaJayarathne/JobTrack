@@ -140,12 +140,7 @@ public class DashboardView extends VBox {
         descriptionLabel.getStyleClass().add("body-text");
 
         Label categoryLabel = new Label(category);
-        categoryLabel.setStyle(
-                "-fx-font-size: 10px;" +
-                        "-fx-font-weight: bold;" +
-                        "-fx-letter-spacing: 1px;" +
-                        "-fx-text-fill: #64748B;"
-        );
+        categoryLabel.getStyleClass().add("stat-category");
 
         VBox card = new VBox(
                 12,

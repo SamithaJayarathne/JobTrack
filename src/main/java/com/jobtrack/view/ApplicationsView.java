@@ -60,25 +60,16 @@ public class ApplicationsView extends BorderPane {
     private void createHeader() {
 
         Label heading = new Label("Job Applications");
-        heading.setStyle(
-                "-fx-font-size: 25px; -fx-font-weight: bold;"
-        );
+        heading.getStyleClass().add("section-title");
 
         Label subtitle = new Label(
                 "Track and manage all your job applications in one place."
         );
-
-        subtitle.setStyle("-fx-opacity: 0.7;");
+        subtitle.getStyleClass().add("body-text");
 
         VBox headingBox = new VBox(6, heading, subtitle);
 
-        addButton.setStyle(
-                "-fx-background-color: #2478FF;" +
-                        "-fx-text-fill: white;" +
-                        "-fx-font-weight: bold;" +
-                        "-fx-padding: 10 18 10 18;" +
-                        "-fx-background-radius: 7;"
-        );
+        addButton.getStyleClass().add("primary-button");
 
         HBox header = new HBox(headingBox, addButton);
 
@@ -221,14 +212,9 @@ public class ApplicationsView extends BorderPane {
         filters.setAlignment(Pos.CENTER_LEFT);
 
         // Action buttons
-        editButton.setStyle(
-                "-fx-padding: 8 16 8 16;"
-        );
+        editButton.getStyleClass().add("secondary-button");
 
-        deleteButton.setStyle(
-                "-fx-text-fill: #DC2626;" +
-                        "-fx-padding: 8 16 8 16;"
-        );
+        deleteButton.getStyleClass().add("danger-button");
 
         HBox actions = new HBox(
                 10,
